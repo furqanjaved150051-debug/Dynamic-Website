@@ -12,8 +12,20 @@
     "glw_hero": {
       "type": "glw-hero",
       "blocks": {
+        "frame1": {
+          "type": "frame",
+          "disabled": true,
+          "settings": {
+            "kicker": "Use on",
+            "title": "Upper lip",
+            "x": 60,
+            "y": 59,
+            "size": 23
+          }
+        },
         "l2": {
           "type": "label",
+          "disabled": true,
           "settings": {
             "text": "Chin",
             "x": 56,
@@ -22,6 +34,7 @@
         },
         "l3": {
           "type": "label",
+          "disabled": true,
           "settings": {
             "text": "Hands",
             "x": 21,
@@ -48,16 +61,6 @@
             "value": "03",
             "caption": "Repeat regularly"
           }
-        },
-        "frame1": {
-          "type": "frame",
-          "settings": {
-            "kicker": "Use on",
-            "title": "Upper lip",
-            "x": 60,
-            "y": 59,
-            "size": 23
-          }
         }
       },
       "block_order": [
@@ -69,6 +72,7 @@
         "s3"
       ],
       "settings": {
+        "image": "shopify://shop_images/Glowrida_Homepage.png",
         "heading": "Smooth skin\nthat stays\nsmooth longer",
         "text": "A hair inhibitor serum to use after hair removal.",
         "button_label": "Shop the serum",
