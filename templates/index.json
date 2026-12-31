@@ -12,20 +12,12 @@
     "glw_hero": {
       "type": "glw-hero",
       "blocks": {
-        "l1": {
-          "type": "label",
-          "settings": {
-            "text": "Upper lip",
-            "x": 60,
-            "y": 55
-          }
-        },
         "l2": {
           "type": "label",
           "settings": {
             "text": "Chin",
             "x": 56,
-            "y": 71
+            "y": 79
           }
         },
         "l3": {
@@ -56,10 +48,20 @@
             "value": "03",
             "caption": "Repeat regularly"
           }
+        },
+        "frame1": {
+          "type": "frame",
+          "settings": {
+            "kicker": "Use on",
+            "title": "Upper lip",
+            "x": 60,
+            "y": 59,
+            "size": 23
+          }
         }
       },
       "block_order": [
-        "l1",
+        "frame1",
         "l2",
         "l3",
         "s1",
