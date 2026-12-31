@@ -1,0 +1,20 @@
+{% doc %}
+  Two header buttons.
+  @param {object} settings - Header section settings
+{% enddoc %}
+<div class="glw-buttons">
+  {%- if settings.glw_contact_label != blank -%}
+    <a class="glw-buttons__btn" href="{{ settings.glw_contact_link | default: '/pages/contact' }}">{{ settings.glw_contact_label }}</a>
+  {%- endif -%}
+  {%- if settings.glw_shop_label != blank -%}
+    <a class="glw-buttons__btn glw-buttons__btn--dark" href="{{ settings.glw_shop_link | default: routes.all_products_collection_url }}">{{ settings.glw_shop_label }}</a>
+  {%- endif -%}
+</div>
+{% stylesheet %}
+  .glw-buttons { display: none; }
+  @media (min-width: 990px) { .glw-buttons { display: flex; gap: 8px; align-items: center; margin-inline-end: 12px; } }
+  .glw-buttons__btn { padding: 8px 16px; font-size: .8125rem; font-weight: 500; line-height: 1.3; white-space: nowrap; text-decoration: none;
+    color: #1a1a1a; border: 1px solid #1a1a1a; border-radius: 8px; transition: opacity .2s; }
+  .glw-buttons__btn:hover { opacity: .7; }
+  .glw-buttons__btn--dark { background: #1a1a1a; color: #fff; }
+{% endstylesheet %}

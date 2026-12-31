@@ -102,6 +102,9 @@
   endif
 
   capture actions
+    if section.settings.glw_contact_label != blank or section.settings.glw_shop_label != blank
+      render 'glw-header-buttons', settings: section.settings
+    endif
     render 'header-actions', customer_account_menu: section.settings.customer_account_menu, display_style: section.settings.actions_display_style, section: section
   endcapture
 
@@ -1249,6 +1252,10 @@
   "tag": "header",
   "class": "header-section",
   "settings": [
+    { "type": "text", "id": "glw_contact_label", "label": "Outline button label", "default": "Contact us" },
+    { "type": "url", "id": "glw_contact_link", "label": "Outline button link" },
+    { "type": "text", "id": "glw_shop_label", "label": "Dark button label", "default": "Shop now" },
+    { "type": "url", "id": "glw_shop_link", "label": "Dark button link" },
     {
       "type": "header",
       "content": "t:content.logo"
