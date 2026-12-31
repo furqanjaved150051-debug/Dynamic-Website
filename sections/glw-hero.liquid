@@ -8,8 +8,10 @@
   </div>
 
   <div class="glw-hero__media">
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '500,750,1100,1600', sizes: '(min-width: 990px) 46vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'glw-hero__img' }}
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1600x', class: 'glw-hero__img' }}
+    {%- elsif section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '500,750,1100,1600', sizes: '(min-width: 990px) 46vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'glw-hero__img glw-hero__img--still' }}
     {%- else -%}
       {{ 'hero-apparel-1' | placeholder_svg_tag: 'glw-hero__img' }}
     {%- endif -%}
@@ -41,6 +43,10 @@
   .glw-hero__tag { position: absolute; transform: translate(-50%, -50%); padding: 6px 10px; font-size: .75rem; white-space: nowrap;
     color: #1a1a1a; background: rgb(255 255 255 / .75); border: 1px solid #fff; border-radius: 6px;
     box-shadow: 0 4px 16px rgb(0 0 0 / .08); backdrop-filter: blur(6px); }
+  .glw-hero__img { mix-blend-mode: multiply; }
+  .glw-hero__tag::before { content: ''; position: absolute; left: 0; bottom: calc(100% + 6px); width: 44px; height: 44px;
+    border: 1px solid #fff; box-shadow: 0 0 8px rgb(0 0 0 / .25);
+    background: radial-gradient(circle at 7px 7px, #fff 3px, transparent 4px); }
   .glw-hero__stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
   .glw-hero__stats strong { display: block; font-size: 1.75rem; font-weight: 500; }
   .glw-hero__stats span { font-size: .8125rem; opacity: .65; }
@@ -53,15 +59,20 @@
     .glw-hero__copy > :nth-child(2) { animation-delay: .15s; }
     .glw-hero__copy > :nth-child(3) { animation-delay: .3s; }
     .glw-hero__tag { animation: glw-fade .5s ease both; }
+    .glw-hero__tag::before { animation: glw-pulse 2.4s ease-in-out infinite; }
+    .glw-hero__img--still { animation: glw-breathe 9s ease-in-out infinite alternate; }
   }
   @keyframes glw-in { from { opacity: 0; filter: blur(8px); translate: 0 12px; } }
   @keyframes glw-fade { from { opacity: 0; } }
+  @keyframes glw-pulse { 50% { opacity: .35; scale: .88; } }
+  @keyframes glw-breathe { to { scale: 1.035; translate: 0 -6px; } }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Glowrida hero",
   "settings": [
+    { "type": "video", "id": "video", "label": "Model video (replaces the photo)", "info": "Short silent loop on a plain white background" },
     { "type": "image_picker", "id": "image", "label": "Model or product photo" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Smooth skin\nthat stays\nsmooth longer" },
     { "type": "text", "id": "text", "label": "Text", "default": "A hair inhibitor serum to use after hair removal." },
