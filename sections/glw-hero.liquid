@@ -1,0 +1,84 @@
+<div class="glw-hero" id="glw-{{ section.id }}">
+  <div class="glw-hero__copy">
+    <h1 class="glw-hero__title">{{ section.settings.heading | newline_to_br }}</h1>
+    <p class="glw-hero__text">{{ section.settings.text }}</p>
+    {%- if section.settings.button_label != blank -%}
+      <a class="button glw-hero__button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+
+  <div class="glw-hero__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '500,750,1100,1600', sizes: '(min-width: 990px) 46vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'glw-hero__img' }}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'glw-hero__img' }}
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'label' -%}
+        <span class="glw-hero__tag" style="left:{{ block.settings.x }}%;top:{{ block.settings.y }}%;animation-delay:{{ forloop.index | times: 0.25 | plus: 0.6 }}s" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <ul class="glw-hero__stats" role="list">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'stat' -%}
+        <li {{ block.shopify_attributes }}><strong>{{ block.settings.value }}</strong><span>{{ block.settings.caption }}</span></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .glw-hero { grid-column: 1 / -1; display: grid; gap: 24px; padding: 32px 20px 40px; align-items: center;
+    background: radial-gradient(circle at 50% 45%, #fff 0, var(--color-background) 70%); }
+  .glw-hero__title { font-size: clamp(2.75rem, 6vw, 5.5rem); line-height: .98; letter-spacing: -.035em; margin: 0 0 20px; }
+  .glw-hero__text { max-width: 30ch; margin: 0 0 24px; opacity: .75; }
+  .glw-hero__button { display: inline-block; }
+  .glw-hero__media { position: relative; }
+  .glw-hero__img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  .glw-hero__tag { position: absolute; transform: translate(-50%, -50%); padding: 6px 10px; font-size: .75rem; white-space: nowrap;
+    color: #1a1a1a; background: rgb(255 255 255 / .75); border: 1px solid #fff; border-radius: 6px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / .08); backdrop-filter: blur(6px); }
+  .glw-hero__stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+  .glw-hero__stats strong { display: block; font-size: 1.75rem; font-weight: 500; }
+  .glw-hero__stats span { font-size: .8125rem; opacity: .65; }
+  @media (min-width: 990px) {
+    .glw-hero { grid-template-columns: 1fr 1.6fr .7fr; padding: 40px 48px; }
+    .glw-hero__stats { grid-template-columns: 1fr; gap: 28px; text-align: right; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .glw-hero__copy > * { animation: glw-in .8s ease both; }
+    .glw-hero__copy > :nth-child(2) { animation-delay: .15s; }
+    .glw-hero__copy > :nth-child(3) { animation-delay: .3s; }
+    .glw-hero__tag { animation: glw-fade .5s ease both; }
+  }
+  @keyframes glw-in { from { opacity: 0; filter: blur(8px); translate: 0 12px; } }
+  @keyframes glw-fade { from { opacity: 0; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Glowrida hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Model or product photo" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Smooth skin\nthat stays\nsmooth longer" },
+    { "type": "text", "id": "text", "label": "Text", "default": "A hair inhibitor serum to use after hair removal." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the serum" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "label", "name": "Photo label", "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "Upper lip" },
+      { "type": "range", "id": "x", "label": "Left to right", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+      { "type": "range", "id": "y", "label": "Top to bottom", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 }
+    ]},
+    { "type": "stat", "name": "Side point", "settings": [
+      { "type": "text", "id": "value", "label": "Big text", "default": "01" },
+      { "type": "text", "id": "caption", "label": "Caption", "default": "Remove hair" }
+    ]}
+  ],
+  "presets": [{ "name": "Glowrida hero" }]
+}
+{% endschema %}
