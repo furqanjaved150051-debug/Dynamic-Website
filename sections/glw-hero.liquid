@@ -13,7 +13,7 @@
     {%- elsif section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '500,750,1100,1600', sizes: '(min-width: 990px) 46vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'glw-hero__img glw-hero__img--still' }}
     {%- else -%}
-      {{ 'hero-apparel-1' | placeholder_svg_tag: 'glw-hero__img' }}
+      {{ 'glw-model.jpg' | asset_url | image_tag: width: 1064, height: 992, alt: 'Model with skincare applied to her cheek', class: 'glw-hero__img glw-hero__img--still', loading: 'eager', fetchpriority: 'high' }}
     {%- endif -%}
     {%- for block in section.blocks -%}
       {%- if block.type == 'label' -%}
@@ -37,8 +37,8 @@
   .glw-hero__title { font-size: clamp(2.75rem, 6vw, 5.5rem); line-height: .98; letter-spacing: -.035em; margin: 0 0 20px; }
   .glw-hero__text { max-width: 30ch; margin: 0 0 24px; opacity: .75; }
   .glw-hero__button { display: inline-block; }
-  .glw-hero__media { position: relative; }
-  .glw-hero__img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain;
+  .glw-hero__media { position: relative; width: 100%; max-width: 720px; margin-inline: auto; }
+  .glw-hero__img { display: block; width: 100%; height: auto;
     -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
   .glw-hero__tag { position: absolute; transform: translate(-50%, -50%); padding: 6px 10px; font-size: .75rem; white-space: nowrap;
     color: #1a1a1a; background: rgb(255 255 255 / .75); border: 1px solid #fff; border-radius: 6px;
@@ -60,12 +60,12 @@
     .glw-hero__copy > :nth-child(3) { animation-delay: .3s; }
     .glw-hero__tag { animation: glw-fade .5s ease both; }
     .glw-hero__tag::before { animation: glw-pulse 2.4s ease-in-out infinite; }
-    .glw-hero__img--still { animation: glw-breathe 9s ease-in-out infinite alternate; }
+    .glw-hero__media { animation: glw-breathe 7s ease-in-out infinite alternate; }
   }
   @keyframes glw-in { from { opacity: 0; filter: blur(8px); translate: 0 12px; } }
   @keyframes glw-fade { from { opacity: 0; } }
   @keyframes glw-pulse { 50% { opacity: .35; scale: .88; } }
-  @keyframes glw-breathe { to { scale: 1.035; translate: 0 -6px; } }
+  @keyframes glw-breathe { to { scale: 1.04; translate: 0 -10px; } }
 {% endstylesheet %}
 
 {% schema %}
