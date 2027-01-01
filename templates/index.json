@@ -277,10 +277,43 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "glw_howto": {
+      "type": "glw-howto",
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "title": "Apply 1\u20132 drops",
+            "text": "Put 1\u20132 drops on the area."
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "title": "Gently rub it in",
+            "text": "Rub the area gently until the serum is fully absorbed."
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "title": "Use it regularly",
+            "text": "Make it part of your routine."
+          }
+        }
+      },
+      "block_order": [
+        "step1",
+        "step2",
+        "step3"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "glw_hero",
+    "glw_howto",
     "product_list_fa6P9H"
   ]
 }
