@@ -58,7 +58,7 @@
     data-testid="header-logo"
   >
     {% if settings.logo == blank %}
-      {{ 'glw-logo.png' | asset_url | image_tag: width: 720, height: 109, alt: shop.name, class: 'glw-logo', loading: 'eager' }}
+      <img class="glw-logo" src="{{ 'glw-logo.png' | asset_url }}" width="720" height="109" alt="{{ shop.name | escape }}" loading="eager">
     {% else %}
     {% render 'image',
       image: settings.logo,

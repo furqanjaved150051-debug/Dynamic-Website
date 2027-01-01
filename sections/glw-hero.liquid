@@ -14,7 +14,7 @@
         {%- if section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '500,750,1100,1600', sizes: '(min-width: 990px) 46vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'glw-hero__img' }}
         {%- else -%}
-          {{ 'glw-model.jpg' | asset_url | image_tag: width: 1064, height: 992, alt: 'Model with skincare applied to her cheek', class: 'glw-hero__img', loading: 'eager', fetchpriority: 'high' }}
+          <img class="glw-hero__img" src="{{ 'glw-model.jpg' | asset_url }}" width="1064" height="992" alt="Model with skincare applied to her cheek" loading="eager" fetchpriority="high">
         {%- endif -%}
     {%- endif -%}
     {%- for block in section.blocks -%}
