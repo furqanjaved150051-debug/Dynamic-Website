@@ -774,11 +774,11 @@
         "r1": {
           "type": "row",
           "settings": {
-            "label": "Scrapes or pulls hair",
+            "label": "Can leave pigmentation",
             "c1": false,
             "c2": true,
             "c3": true,
-            "c4": false
+            "c4": true
           }
         },
         "r2": {
@@ -823,11 +823,11 @@
         }
       },
       "block_order": [
-        "r1",
         "r2",
         "r3",
         "r4",
-        "r5"
+        "r5",
+        "r1"
       ],
       "settings": {}
     }
