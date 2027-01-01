@@ -1,4 +1,5 @@
-<div class="glw-hero" id="glw-{{ section.id }}">
+{% render 'glw-scroll' %}
+<div class="glw-hero" id="glw-{{ section.id }}" data-glw-scroll>
   <div class="glw-hero__copy">
     <h1 class="glw-hero__title">{{ section.settings.heading | newline_to_br }}</h1>
     <p class="glw-hero__text">{{ section.settings.text }}</p>
@@ -74,6 +75,9 @@
   @keyframes glw-fade { from { opacity: 0; } }
   @keyframes glw-breathe { to { scale: 1.04; translate: 0 -10px; } }
   @keyframes glw-frame { from { opacity: 0; scale: 1.15; } }
+  .glw-hero__copy { opacity: calc(1 - var(--glw-exit, 0)); transform: translateY(calc(var(--glw-exit, 0) * -60px)); }
+  .glw-hero__media { transform: translateY(calc(var(--glw-exit, 0) * 70px)); }
+  .glw-hero__stats { opacity: calc(1 - var(--glw-exit, 0)); }
 {% endstylesheet %}
 
 {% schema %}

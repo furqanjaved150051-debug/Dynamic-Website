@@ -1,4 +1,5 @@
-<div class="glw-howto">
+{% render 'glw-scroll' %}
+<div class="glw-howto" data-glw-scroll>
   <div class="glw-howto__media">
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '500,750,1000,1400', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy', class: 'glw-howto__img' }}
@@ -10,7 +11,7 @@
     <h2 class="glw-howto__title">{{ section.settings.heading }}</h2>
     <ol class="glw-howto__steps">
       {%- for block in section.blocks -%}
-        <li {{ block.shopify_attributes }}>
+        <li data-glw-in {{ block.shopify_attributes }}>
           <span class="glw-howto__num">{{ forloop.index }}</span>
           <h3>{{ block.settings.title }}</h3>
           <p>{{ block.settings.text }}</p>
@@ -40,12 +41,13 @@
     .glw-howto__media { aspect-ratio: auto; min-height: 640px; position: relative; }
     .glw-howto__img { position: absolute; inset: 0; }
   }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .glw-howto__steps li { animation: glw-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    }
-  }
-  @keyframes glw-rise { from { opacity: 0; translate: 0 24px; filter: blur(6px); } }
+  /* curtain transition: photo and panel arrive at different speeds */
+  .glw-howto__media, .glw-howto__panel { border-radius: 28px; overflow: hidden; opacity: calc(1 - var(--glw-exit, 0) * .6); }
+  .glw-howto__media { transform: translateY(calc((1 - var(--glw-enter, 1)) * 80px)) scale(calc(1 - var(--glw-exit, 0) * .06)); }
+  .glw-howto__panel { transform: translateY(calc((1 - var(--glw-enter, 1)) * 200px)) scale(calc(1 - var(--glw-exit, 0) * .06)); }
+  .glw-howto__img { scale: calc(1.18 - var(--glw-enter, 1) * .18); }
+  .glw-howto__steps li { transition: opacity .7s ease, translate .7s ease, filter .7s ease; }
+  .glw-howto__steps li.glw-wait:not(.is-in) { opacity: 0; translate: 0 32px; filter: blur(8px); }
 {% endstylesheet %}
 
 {% schema %}

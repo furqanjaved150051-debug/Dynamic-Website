@@ -1,0 +1,45 @@
+{% doc %}
+  Scroll-linked motion for Glowrida sections. Elements with data-glw-scroll get
+  --glw-enter and --glw-exit (0 to 1). Elements with data-glw-in get .is-in once visible.
+{% enddoc %}
+<script>
+  if (!window.glwScroll && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.glwScroll = true;
+    (() => {
+      const clamp = (n) => Math.min(1, Math.max(0, n));
+      let queued = false;
+      const seen = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          seen.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px' });
+      const draw = () => {
+        queued = false;
+        document.querySelectorAll('[data-glw-scroll]').forEach((el) => {
+          const box = el.getBoundingClientRect();
+          el.style.setProperty('--glw-enter', clamp((innerHeight - box.top) / (innerHeight * 0.75)).toFixed(3));
+          el.style.setProperty('--glw-exit', clamp((innerHeight * 0.6 - box.bottom) / (innerHeight * 0.6)).toFixed(3));
+        });
+      };
+      const queue = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(draw);
+      };
+      const start = () => {
+        document.querySelectorAll('[data-glw-in]:not(.is-in)').forEach((el) => {
+          el.classList.add('glw-wait');
+          seen.observe(el);
+        });
+        queue();
+      };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', queue);
+      document.addEventListener('shopify:section:load', start);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+      else start();
+    })();
+  }
+</script>
