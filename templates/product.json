@@ -695,6 +695,38 @@
         "p4"
       ],
       "settings": {}
+    },
+    "glw_steps": {
+      "type": "glw-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Remove",
+            "text": "Shave or tweeze the hair as you normally do."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Apply",
+            "text": "Put 1\u20132 drops on the area and rub gently until fully absorbed."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Repeat",
+            "text": "Keep using it regularly until the hair starts growing back, with each session."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -703,6 +735,7 @@
     "glw_timeline",
     "glw_stories",
     "glw_why",
+    "glw_steps",
     "main",
     "product_recommendations_qggXJq"
   ]

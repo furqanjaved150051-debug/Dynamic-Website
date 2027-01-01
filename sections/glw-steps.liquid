@@ -1,0 +1,51 @@
+{% render 'glw-scroll' %}
+<div class="glw-steps">
+  <h2>{{ section.settings.heading }}</h2>
+  <ol class="glw-steps__list">
+    {%- for block in section.blocks -%}
+      <li data-glw-in {{ block.shopify_attributes }}>
+        {%- if block.settings.photo != blank -%}
+          {{ block.settings.photo | image_url: width: 700 | image_tag: widths: '350,500,700', sizes: '(min-width: 750px) 30vw, 100vw', loading: 'lazy' }}
+        {%- elsif request.design_mode -%}
+          <div class="glw-steps__empty">Add photo</div>
+        {%- endif -%}
+        <div class="glw-steps__body">
+          <h3>Step {{ forloop.index }}: {{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ol>
+</div>
+
+{% stylesheet %}
+  .glw-steps { grid-column: 1 / -1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+  .glw-steps h2 { margin: 0 0 24px; }
+  .glw-steps__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; text-align: left; }
+  .glw-steps__list li { overflow: hidden; border-radius: 12px; background: #f6f0fe; color: #1a1a1a; transition: opacity .7s ease, translate .7s ease; }
+  .glw-steps__list li.glw-wait:not(.is-in) { opacity: 0; translate: 0 28px; }
+  .glw-steps__list img, .glw-steps__empty { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .glw-steps__empty { display: grid; place-items: center; background: #ebddfb; }
+  .glw-steps__body { padding: 16px; }
+  .glw-steps__body h3 { font-size: 1rem; margin: 0 0 6px; }
+  .glw-steps__body p { margin: 0; font-size: .875rem; opacity: .7; }
+  @media (min-width: 750px) { .glw-steps__list { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Glowrida simple use",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Simple use" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "image_picker", "id": "photo", "label": "Photo" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Description" }
+    ]}
+  ],
+  "presets": [{ "name": "Glowrida simple use", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}
