@@ -46,12 +46,12 @@
 </script>
 
 {% stylesheet %}
-  .glw-statement { display: block; grid-column: 1 / -1; padding: 96px 20px; }
-  .glw-statement__inner { position: relative; max-width: 900px; margin: 0 auto; padding: 72px 0; text-align: center; }
+  .glw-statement { display: block; grid-column: 1 / -1; padding: 32px 20px 48px; }
+  .glw-statement__inner { position: relative; max-width: 900px; margin: 0 auto; padding: 64px 0; text-align: center; }
   .glw-statement__text { margin: 0; font-size: clamp(1.75rem, 4vw, 3.25rem); line-height: 1.18; letter-spacing: -.025em; font-weight: 500; }
   .glw-statement.is-ready .glw-statement__text span { opacity: .14; transition: opacity .35s; }
   .glw-statement.is-ready .glw-statement__text span.is-on { opacity: 1; }
-  .glw-statement__tags { list-style: none; margin: 0; padding: 0; }
+  .glw-statement__tags { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
   .glw-statement__tag { position: absolute; padding: 6px 12px; font-size: .8125rem; white-space: nowrap; background: #fff; border-radius: 8px;
     box-shadow: 0 6px 20px rgb(0 0 0 / .08); }
   .glw-statement__tag span { color: #9b6fd6; }
@@ -61,7 +61,7 @@
   .glw-statement__tag:nth-child(4) { bottom: -4px; right: 18%; rotate: -3deg; }
   .glw-statement__tag:nth-child(5) { bottom: -44px; left: 50%; translate: -50% 0; }
   @media (max-width: 749px) {
-    .glw-statement { padding: 72px 20px; }
+    .glw-statement { padding: 16px 20px 32px; }
     .glw-statement__tag:nth-child(1), .glw-statement__tag:nth-child(3) { left: 0; }
     .glw-statement__tag:nth-child(2), .glw-statement__tag:nth-child(4) { right: 0; }
   }
@@ -70,8 +70,8 @@
     .glw-statement__tag:nth-child(even) { animation-delay: -2s; }
   }
   @keyframes glw-float { to { transform: translateY(-8px); } }
-  .glw-statement__inner { opacity: var(--glw-enter, 1); transform: translateY(calc((1 - var(--glw-enter, 1)) * 100px)) scale(calc(.86 + var(--glw-enter, 1) * .14)); }
-  .glw-statement__tags { opacity: calc(var(--glw-enter, 1) * 2 - 1); transform: scale(calc(1.35 - var(--glw-enter, 1) * .35)); }
+  .glw-statement__inner { opacity: var(--glw-enter, 1); transform: translateY(calc((1 - var(--glw-enter, 1)) * 40px)) scale(calc(.86 + var(--glw-enter, 1) * .14)); }
+  .glw-statement__tags { opacity: calc(var(--glw-enter, 1) * 2 - 1); transform: scale(calc(1.1 - var(--glw-enter, 1) * .1)); }
 {% endstylesheet %}
 
 {% schema %}

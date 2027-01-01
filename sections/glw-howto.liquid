@@ -41,6 +41,7 @@
     .glw-howto__media { aspect-ratio: auto; min-height: 640px; position: relative; }
     .glw-howto__img { position: absolute; inset: 0; }
   }
+  @media (max-width: 749px) { .glw-howto__panel { padding: 40px 24px 32px; } }
   /* curtain transition: photo and panel arrive at different speeds */
   .glw-howto__media, .glw-howto__panel { border-radius: 28px; overflow: hidden; opacity: calc(1 - var(--glw-exit, 0) * .6); }
   .glw-howto__media { transform: translateY(calc((1 - var(--glw-enter, 1)) * 80px)) scale(calc(1 - var(--glw-exit, 0) * .06)); }
