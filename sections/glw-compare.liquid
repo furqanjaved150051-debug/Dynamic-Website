@@ -5,18 +5,39 @@
     <thead>
       <tr>
         <td></td>
-        <th scope="col" class="glw-compare__us">{{ section.settings.col_1 }}</th>
-        <th scope="col">{{ section.settings.col_2 }}</th>
-        <th scope="col">{{ section.settings.col_3 }}</th>
+        <th scope="col" class="glw-compare__us">
+          {%- if section.settings.icon_1 != blank -%}
+            {{ section.settings.icon_1 | image_url: width: 240 | image_tag: class: 'glw-compare__icon', loading: 'lazy' }}
+          {%- else -%}
+            <img class="glw-compare__icon" src="{{ 'glw-bottle.jpg' | asset_url }}" width="159" height="480" alt="" loading="lazy">
+          {%- endif -%}
+          <span>{{ section.settings.col_1 }}</span>
+        </th>
+        <th scope="col">
+          {%- if section.settings.icon_2 != blank -%}
+            {{ section.settings.icon_2 | image_url: width: 240 | image_tag: class: 'glw-compare__icon', loading: 'lazy' }}
+          {%- else -%}
+            <svg class="glw-compare__icon" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="26" width="34" height="30" rx="6" fill="#e9b864"/>
+          <rect x="4" y="20" width="38" height="9" rx="3" fill="#6b6570"/>
+          <rect x="12" y="36" width="22" height="11" rx="2" fill="#fff"/>
+          <path d="M44 10l14 4-9 38-14-4z" fill="#fff" stroke="#6b6570" stroke-width="2"/>
+        </svg>
+          {%- endif -%}
+          <span>{{ section.settings.col_2 }}</span>
+        </th>
       </tr>
     </thead>
     <tbody>
       {%- for block in section.blocks -%}
         <tr {{ block.shopify_attributes }}>
-          <th scope="row">{{ block.settings.label }}</th>
-          <td class="glw-compare__us">{{ block.settings.value_1 }}</td>
-          <td>{{ block.settings.value_2 }}</td>
-          <td>{{ block.settings.value_3 }}</td>
+          <th scope="row"><span class="glw-compare__badge" aria-hidden="true">✓</span>{{ block.settings.label }}</th>
+          <td class="glw-compare__us">
+            {%- if block.settings.us -%}<span class="glw-mark glw-mark--yes" role="img" aria-label="Yes">✓</span>{%- else -%}<span class="glw-mark" role="img" aria-label="No">✕</span>{%- endif -%}
+          </td>
+          <td>
+            {%- if block.settings.them -%}<span class="glw-mark glw-mark--yes" role="img" aria-label="Yes">✓</span>{%- else -%}<span class="glw-mark" role="img" aria-label="No">✕</span>{%- endif -%}
+          </td>
         </tr>
       {%- endfor -%}
     </tbody>
@@ -24,33 +45,40 @@
 </div>
 
 {% stylesheet %}
-  .glw-compare { grid-column: 1 / -1; width: 100%; max-width: 820px; margin: 0 auto; padding: 48px 12px; text-align: center; }
+  .glw-compare { grid-column: 1 / -1; width: 100%; max-width: 620px; margin: 0 auto; padding: 48px 12px; text-align: center; }
   .glw-compare h2 { margin: 0 0 8px; }
-  .glw-compare__intro { max-width: 52ch; margin: 0 auto 24px; opacity: .7; }
-  .glw-compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .75rem; line-height: 1.35; overflow-wrap: break-word; }
-  .glw-compare th, .glw-compare td { padding: 12px 6px; border-bottom: 1px solid #e8e3ef; vertical-align: middle; }
-  .glw-compare thead th { font-size: .875rem; }
-  .glw-compare tbody th { text-align: left; font-weight: 500; }
-  .glw-compare .glw-compare__us { background: #ebddfb; color: #1a1a1a; font-weight: 600; }
-  @media (min-width: 750px) { .glw-compare table { font-size: .9375rem; } .glw-compare th, .glw-compare td { padding: 16px; } }
+  .glw-compare__intro { max-width: 46ch; margin: 0 auto 24px; opacity: .7; }
+  .glw-compare table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: .8125rem; line-height: 1.35; }
+  .glw-compare thead td { width: 44%; }
+  .glw-compare th, .glw-compare td { padding: 10px 4px; border: 0; vertical-align: middle; text-align: center; }
+  .glw-compare thead th { vertical-align: bottom; padding-block: 16px; font-size: 1rem; }
+  .glw-compare thead th span { display: block; margin-top: 8px; }
+  .glw-compare__icon { display: block; width: 72px; height: 72px; margin: 0 auto; object-fit: contain; mix-blend-mode: multiply; }
+  .glw-compare tbody th { text-align: left; font-weight: 400; }
+  .glw-compare__badge { float: left; width: 18px; height: 18px; margin: 0 8px 0 0; display: grid; place-items: center; border: 1.5px solid #1a1a1a; border-radius: 50%; font-size: .625rem; }
+  .glw-compare .glw-compare__us { background: linear-gradient(90deg, #f3eafd, #ebddfb); color: #1a1a1a; box-shadow: 0 0 18px rgb(110 70 160 / .12); clip-path: inset(0 -20px); }
+  .glw-compare thead .glw-compare__us { border-radius: 12px 12px 0 0; clip-path: inset(-20px -20px 0); }
+  .glw-compare tbody tr:last-child .glw-compare__us { border-radius: 0 0 12px 12px; clip-path: inset(0 -20px -20px); }
+  .glw-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #333; color: #fff; font-size: .75rem; }
+  .glw-mark--yes { background: #9b6fd6; }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Glowrida comparison",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "How it compares" },
-    { "type": "text", "id": "intro", "label": "Intro", "default": "Different options do different jobs. Here is how they fit into your life." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Glowrida vs waxing" },
+    { "type": "text", "id": "intro", "label": "Intro", "default": "Two different jobs: one works on regrowth, the other removes hair." },
     { "type": "text", "id": "col_1", "label": "Your column", "default": "Glowrida" },
-    { "type": "text", "id": "col_2", "label": "Column 2", "default": "Waxing" },
-    { "type": "text", "id": "col_3", "label": "Column 3", "default": "Laser" }
+    { "type": "image_picker", "id": "icon_1", "label": "Your picture" },
+    { "type": "text", "id": "col_2", "label": "Other column", "default": "Waxing" },
+    { "type": "image_picker", "id": "icon_2", "label": "Other picture" }
   ],
   "blocks": [
     { "type": "row", "name": "Row", "settings": [
       { "type": "text", "id": "label", "label": "What is compared", "default": "Feature" },
-      { "type": "text", "id": "value_1", "label": "Your value" },
-      { "type": "text", "id": "value_2", "label": "Column 2 value" },
-      { "type": "text", "id": "value_3", "label": "Column 3 value" }
+      { "type": "checkbox", "id": "us", "label": "Tick for your column", "default": true },
+      { "type": "checkbox", "id": "them", "label": "Tick for other column", "default": false }
     ]}
   ],
   "presets": [{ "name": "Glowrida comparison", "blocks": [{ "type": "row" }] }]
