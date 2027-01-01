@@ -556,10 +556,34 @@
         "r4"
       ],
       "settings": {}
+    },
+    "glw_videos": {
+      "type": "glw-videos",
+      "blocks": {
+        "v1": {
+          "type": "clip",
+          "settings": {}
+        },
+        "v2": {
+          "type": "clip",
+          "settings": {}
+        },
+        "v3": {
+          "type": "clip",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "glw_product",
+    "glw_videos",
     "main",
     "product_recommendations_qggXJq"
   ]
