@@ -651,6 +651,50 @@
         "c4"
       ],
       "settings": {}
+    },
+    "glw_why": {
+      "type": "glw-why",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "icon": "\u273f",
+            "title": "Plant-based ingredient",
+            "text": "Made with Nagarmotha, known botanically as Cyperus rotundus."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "icon": "\u274b",
+            "title": "Natural plant compounds",
+            "text": "Cyperus rotundus contains flavonoids and antioxidants."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "icon": "\u25f7",
+            "title": "Fits after hair removal",
+            "text": "Apply after shaving or tweezing, as part of your routine."
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "icon": "\u2726",
+            "title": "Works with consistency",
+            "text": "It is meant for regular use over several weeks."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -658,6 +702,7 @@
     "glw_videos",
     "glw_timeline",
     "glw_stories",
+    "glw_why",
     "main",
     "product_recommendations_qggXJq"
   ]
