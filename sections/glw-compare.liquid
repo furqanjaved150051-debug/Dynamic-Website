@@ -17,26 +17,43 @@
           {%- if section.settings.icon_2 != blank -%}
             {{ section.settings.icon_2 | image_url: width: 240 | image_tag: class: 'glw-compare__icon', loading: 'lazy' }}
           {%- else -%}
-            <svg class="glw-compare__icon" viewBox="0 0 64 64" aria-hidden="true">
-          <rect x="6" y="26" width="34" height="30" rx="6" fill="#e9b864"/>
-          <rect x="4" y="20" width="38" height="9" rx="3" fill="#6b6570"/>
-          <rect x="12" y="36" width="22" height="11" rx="2" fill="#fff"/>
-          <path d="M44 10l14 4-9 38-14-4z" fill="#fff" stroke="#6b6570" stroke-width="2"/>
-        </svg>
+            <svg class="glw-compare__icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#6b6570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="40" height="16" rx="5" fill="#ebddfb"/><path d="M18 18h28"/><path d="M28 24h8v8l-3 4v18a1 3 0 0 1-2 0V36l-3-4z" fill="#fff"/></svg>
           {%- endif -%}
           <span>{{ section.settings.col_2 }}</span>
+        </th>
+        <th scope="col">
+          {%- if section.settings.icon_3 != blank -%}
+            {{ section.settings.icon_3 | image_url: width: 240 | image_tag: class: 'glw-compare__icon', loading: 'lazy' }}
+          {%- else -%}
+            <svg class="glw-compare__icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#6b6570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6C18 22 22 40 31 58c3-14 0-34-5-52z" fill="#ebddfb"/><path d="M38 6c8 16 4 34-5 52-3-14 0-34 5-52z" fill="#ebddfb"/></svg>
+          {%- endif -%}
+          <span>{{ section.settings.col_3 }}</span>
+        </th>
+        <th scope="col">
+          {%- if section.settings.icon_4 != blank -%}
+            {{ section.settings.icon_4 | image_url: width: 240 | image_tag: class: 'glw-compare__icon', loading: 'lazy' }}
+          {%- else -%}
+            <svg class="glw-compare__icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#6b6570" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h30a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H30l-4 22H14l4-22h-6z" fill="#ebddfb"/><path d="M54 18l6-4M55 25h7M54 32l6 4"/></svg>
+          {%- endif -%}
+          <span>{{ section.settings.col_4 }}</span>
         </th>
       </tr>
     </thead>
     <tbody>
       {%- for block in section.blocks -%}
         <tr {{ block.shopify_attributes }}>
-          <th scope="row"><span class="glw-compare__badge" aria-hidden="true">✓</span>{{ block.settings.label }}</th>
+          <th scope="row"><span class="glw-compare__badge" aria-hidden="true">•</span>{{ block.settings.label }}</th>
           <td class="glw-compare__us">
-            {%- if block.settings.us -%}<span class="glw-mark glw-mark--yes" role="img" aria-label="Yes">✓</span>{%- else -%}<span class="glw-mark" role="img" aria-label="No">✕</span>{%- endif -%}
+            {%- if block.settings.c1 -%}<span class="glw-mark" role="img" aria-label="Yes">✓</span>{%- else -%}<span class="glw-mark glw-mark--good" role="img" aria-label="No">✕</span>{%- endif -%}
           </td>
           <td>
-            {%- if block.settings.them -%}<span class="glw-mark glw-mark--yes" role="img" aria-label="Yes">✓</span>{%- else -%}<span class="glw-mark" role="img" aria-label="No">✕</span>{%- endif -%}
+            {%- if block.settings.c2 -%}<span class="glw-mark" role="img" aria-label="Yes">✓</span>{%- else -%}<span class="glw-mark glw-mark--good" role="img" aria-label="No">✕</span>{%- endif -%}
+          </td>
+          <td>
+            {%- if block.settings.c3 -%}<span class="glw-mark" role="img" aria-label="Yes">✓</span>{%- else -%}<span class="glw-mark glw-mark--good" role="img" aria-label="No">✕</span>{%- endif -%}
+          </td>
+          <td>
+            {%- if block.settings.c4 -%}<span class="glw-mark" role="img" aria-label="Yes">✓</span>{%- else -%}<span class="glw-mark glw-mark--good" role="img" aria-label="No">✕</span>{%- endif -%}
           </td>
         </tr>
       {%- endfor -%}
@@ -45,42 +62,134 @@
 </div>
 
 {% stylesheet %}
-  .glw-compare { grid-column: 1 / -1; width: 100%; max-width: 620px; margin: 0 auto; padding: 48px 12px; text-align: center; }
+  .glw-compare { box-sizing: border-box; grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto; padding: 48px 12px; text-align: center; }
   .glw-compare h2 { margin: 0 0 8px; }
   .glw-compare__intro { max-width: 46ch; margin: 0 auto 24px; opacity: .7; }
   .glw-compare table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: .8125rem; line-height: 1.35; }
-  .glw-compare thead td { width: 44%; }
+  .glw-compare thead td { width: 30%; }
   .glw-compare th, .glw-compare td { padding: 10px 4px; border: 0; vertical-align: middle; text-align: center; }
-  .glw-compare thead th { vertical-align: bottom; padding-block: 16px; font-size: 1rem; }
+  .glw-compare thead th { vertical-align: bottom; padding-block: 16px; font-size: .8125rem; }
   .glw-compare thead th span { display: block; margin-top: 8px; }
-  .glw-compare__icon { display: block; width: 72px; height: 72px; margin: 0 auto; object-fit: contain; mix-blend-mode: multiply; }
+  .glw-compare__icon { display: block; width: 48px; height: 56px; margin: 0 auto; object-fit: contain; mix-blend-mode: multiply; }
   .glw-compare tbody th { text-align: left; font-weight: 400; }
   .glw-compare__badge { float: left; width: 18px; height: 18px; margin: 0 8px 0 0; display: grid; place-items: center; border: 1.5px solid #1a1a1a; border-radius: 50%; font-size: .625rem; }
   .glw-compare .glw-compare__us { background: linear-gradient(90deg, #f3eafd, #ebddfb); color: #1a1a1a; box-shadow: 0 0 18px rgb(110 70 160 / .12); clip-path: inset(0 -20px); }
   .glw-compare thead .glw-compare__us { border-radius: 12px 12px 0 0; clip-path: inset(-20px -20px 0); }
   .glw-compare tbody tr:last-child .glw-compare__us { border-radius: 0 0 12px 12px; clip-path: inset(0 -20px -20px); }
   .glw-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #333; color: #fff; font-size: .75rem; }
-  .glw-mark--yes { background: #9b6fd6; }
+  .glw-mark--good { background: #9b6fd6; }
+  @media (min-width: 750px) { .glw-compare table { font-size: .9375rem; } .glw-compare thead th { font-size: 1rem; } .glw-compare__icon { width: 72px; height: 72px; } }
+  @media (max-width: 749px) { .glw-compare__badge { display: none; } }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Glowrida comparison",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Glowrida vs waxing" },
-    { "type": "text", "id": "intro", "label": "Intro", "default": "Two different jobs: one works on regrowth, the other removes hair." },
-    { "type": "text", "id": "col_1", "label": "Your column", "default": "Glowrida" },
-    { "type": "image_picker", "id": "icon_1", "label": "Your picture" },
-    { "type": "text", "id": "col_2", "label": "Other column", "default": "Waxing" },
-    { "type": "image_picker", "id": "icon_2", "label": "Other picture" }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What you can skip"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro",
+      "default": "How a few drops compare with common hair removal methods."
+    },
+    {
+      "type": "text",
+      "id": "col_1",
+      "label": "Column 1 title",
+      "default": "Glowrida"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_1",
+      "label": "Column 1 picture"
+    },
+    {
+      "type": "text",
+      "id": "col_2",
+      "label": "Column 2 title",
+      "default": "Shaving"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_2",
+      "label": "Column 2 picture"
+    },
+    {
+      "type": "text",
+      "id": "col_3",
+      "label": "Column 3 title",
+      "default": "Plucking"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_3",
+      "label": "Column 3 picture"
+    },
+    {
+      "type": "text",
+      "id": "col_4",
+      "label": "Column 4 title",
+      "default": "Laser"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_4",
+      "label": "Column 4 picture"
+    }
   ],
   "blocks": [
-    { "type": "row", "name": "Row", "settings": [
-      { "type": "text", "id": "label", "label": "What is compared", "default": "Feature" },
-      { "type": "checkbox", "id": "us", "label": "Tick for your column", "default": true },
-      { "type": "checkbox", "id": "them", "label": "Tick for other column", "default": false }
-    ]}
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Problem",
+          "default": "Problem"
+        },
+        {
+          "type": "checkbox",
+          "id": "c1",
+          "label": "Column 1 has this problem",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "c2",
+          "label": "Column 2 has this problem",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "c3",
+          "label": "Column 3 has this problem",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "c4",
+          "label": "Column 4 has this problem",
+          "default": false
+        }
+      ]
+    }
   ],
-  "presets": [{ "name": "Glowrida comparison", "blocks": [{ "type": "row" }] }]
+  "presets": [
+    {
+      "name": "Glowrida comparison",
+      "blocks": [
+        {
+          "type": "row"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

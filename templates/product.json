@@ -774,49 +774,51 @@
         "r1": {
           "type": "row",
           "settings": {
-            "label": "Targets hair regrowth",
-            "us": true,
-            "them": false
+            "label": "Scrapes or pulls hair",
+            "c1": false,
+            "c2": true,
+            "c3": true,
+            "c4": false
           }
         },
         "r2": {
           "type": "row",
           "settings": {
-            "label": "No pulling from the root",
-            "us": true,
-            "them": false
+            "label": "Daily removal",
+            "c1": false,
+            "c2": true,
+            "c3": true,
+            "c4": false
           }
         },
         "r3": {
           "type": "row",
           "settings": {
-            "label": "No wax or strips needed",
-            "us": true,
-            "them": false
+            "label": "High cost",
+            "c1": false,
+            "c2": false,
+            "c3": false,
+            "c4": true
           }
         },
         "r4": {
           "type": "row",
           "settings": {
-            "label": "No heating or sticky mess",
-            "us": true,
-            "them": false
+            "label": "Can cause ingrown hairs",
+            "c1": false,
+            "c2": true,
+            "c3": true,
+            "c4": false
           }
         },
         "r5": {
           "type": "row",
           "settings": {
-            "label": "Just 1\u20132 drops, rubbed in",
-            "us": true,
-            "them": false
-          }
-        },
-        "r6": {
-          "type": "row",
-          "settings": {
-            "label": "Removes hair instantly",
-            "us": false,
-            "them": true
+            "label": "Leaves stubble",
+            "c1": false,
+            "c2": true,
+            "c3": false,
+            "c4": false
           }
         }
       },
@@ -825,8 +827,7 @@
         "r2",
         "r3",
         "r4",
-        "r5",
-        "r6"
+        "r5"
       ],
       "settings": {}
     }
