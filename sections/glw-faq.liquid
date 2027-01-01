@@ -1,0 +1,35 @@
+<div class="glw-faq">
+  <h2>{{ section.settings.heading }}</h2>
+  {%- for block in section.blocks -%}
+    <details {{ block.shopify_attributes }}>
+      <summary>{{ block.settings.question }}</summary>
+      <div>{{ block.settings.answer }}</div>
+    </details>
+  {%- endfor -%}
+</div>
+
+{% stylesheet %}
+  .glw-faq { grid-column: 1 / -1; width: 100%; max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+  .glw-faq h2 { text-align: center; margin: 0 0 24px; }
+  .glw-faq details { border-bottom: 1px solid #e8e3ef; }
+  .glw-faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; cursor: pointer; list-style: none; font-weight: 500; }
+  .glw-faq summary::after { content: '+'; }
+  .glw-faq details[open] summary::after { content: '−'; }
+  .glw-faq details div { padding-bottom: 16px; opacity: .75; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Glowrida FAQ",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently asked questions" }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+    ]}
+  ],
+  "presets": [{ "name": "Glowrida FAQ", "blocks": [{ "type": "question" }] }]
+}
+{% endschema %}

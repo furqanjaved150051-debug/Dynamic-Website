@@ -727,6 +727,46 @@
         "s3"
       ],
       "settings": {}
+    },
+    "glw_faq": {
+      "type": "glw-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take to see results?",
+            "answer": "<p>You may notice slower, finer regrowth after <strong>4\u20136 weeks</strong> of regular use. Results vary from person to person.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it on my face and bikini line?",
+            "answer": "<p>Yes, you can use it on the face and bikini line. Avoid broken or irritated skin, and always do a patch test first.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I apply it before or after hair removal?",
+            "answer": "<p>Removing hair first is not necessary. Many routines apply it after shaving or tweezing, but you can also use it without removing hair first.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Does it stop hair growth forever?",
+            "answer": "<p>We do not promise permanent removal. With regular use, hair can grow back slower, finer and less noticeable.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -736,6 +776,7 @@
     "glw_stories",
     "glw_why",
     "glw_steps",
+    "glw_faq",
     "main",
     "product_recommendations_qggXJq"
   ]
