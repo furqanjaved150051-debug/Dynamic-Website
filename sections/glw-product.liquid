@@ -1,0 +1,172 @@
+{%- assign selected = product.selected_or_first_available_variant -%}
+<div class="glw-pdp" id="glw-pdp-{{ section.id }}">
+  <div class="glw-pdp__gallery">
+    {%- if product.media.size > 0 -%}
+      {{ product.featured_media.preview_image | image_url: width: 1200 | image_tag: widths: '500,750,1200', sizes: '(min-width: 990px) 45vw, 100vw', class: 'glw-pdp__main', loading: 'eager', fetchpriority: 'high' }}
+      {%- if product.media.size > 1 -%}
+        <div class="glw-pdp__thumbs">
+          {%- for media in product.media -%}
+            <button type="button" class="glw-pdp__thumb" data-full="{{ media.preview_image | image_url: width: 1200 }}" aria-label="Show photo {{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <img class="glw-pdp__main" src="{{ 'glw-serum.jpg' | asset_url }}" width="1198" height="896" alt="{{ product.title | escape }}">
+    {%- endif -%}
+  </div>
+
+  <div class="glw-pdp__info">
+    <h1 class="glw-pdp__title">{{ product.title }}</h1>
+
+    <ul class="glw-pdp__benefits" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'benefit' -%}
+          <li {{ block.shopify_attributes }}><span aria-hidden="true">{{ block.settings.icon }}</span>{{ block.settings.text }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    {%- form 'product', product, class: 'glw-pdp__form' -%}
+      {%- if product.variants.size > 1 -%}
+        <label class="glw-pdp__variant">Option
+          <select name="id">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}" {% if variant == selected %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ selected.id }}">
+      {%- endif -%}
+
+      <fieldset class="glw-pdp__tiers">
+        <legend>{{ section.settings.tiers_heading }}</legend>
+        {%- assign first = true -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tier' -%}
+            {%- assign qty = block.settings.quantity -%}
+            <label class="glw-pdp__tier" {{ block.shopify_attributes }}>
+              <input type="radio" name="quantity" value="{{ qty }}" {% if first %}checked{% endif %}>
+              <span>{{ block.settings.title }}</span>
+              {%- for variant in product.variants -%}
+                <strong data-price="{{ variant.id }}" {% if variant != selected %}hidden{% endif %}>
+                  {{- variant.price | times: qty | money -}}
+                  {%- if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | times: qty | money }}</s>{% endif -%}
+                </strong>
+              {%- endfor -%}
+              {%- if block.settings.badge != blank -%}<em>{{ block.settings.badge }}</em>{%- endif -%}
+            </label>
+            {%- assign first = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </fieldset>
+
+      <button type="submit" name="add" class="button glw-pdp__add" {% unless selected.available %}disabled{% endunless %}>
+        {%- if selected.available -%}Add to cart{%- else -%}Sold out{%- endif -%}
+      </button>
+    {%- endform -%}
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'row' and block.settings.content != blank -%}
+        <details class="glw-pdp__row" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.title }}</summary>
+          <div>{{ block.settings.content }}</div>
+        </details>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if section.settings.quote != blank -%}
+      <blockquote class="glw-pdp__quote"><p>{{ section.settings.quote }}</p><cite>{{ section.settings.quote_name }}</cite></blockquote>
+    {%- endif -%}
+
+    {%- if section.settings.guarantee_title != blank -%}
+      <div class="glw-pdp__guarantee"><strong>{{ section.settings.guarantee_title }}</strong><p>{{ section.settings.guarantee_text }}</p></div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('glw-pdp-{{ section.id }}');
+    if (!root) return;
+    const main = root.querySelector('.glw-pdp__main');
+    root.querySelectorAll('.glw-pdp__thumb').forEach((button) => {
+      button.addEventListener('click', () => {
+        main.removeAttribute('srcset');
+        main.src = button.dataset.full;
+      });
+    });
+    const select = root.querySelector('select[name="id"]');
+    if (select) {
+      select.addEventListener('change', () => {
+        root.querySelectorAll('[data-price]').forEach((el) => { el.hidden = el.dataset.price !== select.value; });
+      });
+    }
+  })();
+</script>
+
+{% stylesheet %}
+  .glw-pdp { grid-column: 1 / -1; display: grid; gap: 24px; padding: 20px 20px 48px; }
+  .glw-pdp__main { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .glw-pdp__thumbs { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
+  .glw-pdp__thumb { flex: 0 0 64px; padding: 0; border: 1px solid #e8e3ef; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; }
+  .glw-pdp__thumb img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .glw-pdp__title { font-size: clamp(1.75rem, 3vw, 2.5rem); margin: 0 0 16px; }
+  .glw-pdp__benefits { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: .875rem; }
+  .glw-pdp__benefits li { display: flex; gap: 8px; align-items: center; }
+  .glw-pdp__benefits span { flex: 0 0 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #ebddfb; }
+  .glw-pdp__variant { display: block; margin-bottom: 12px; }
+  .glw-pdp__tiers { border: 0; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+  .glw-pdp__tiers legend { width: 100%; text-align: center; font-size: .8125rem; margin-bottom: 10px; }
+  .glw-pdp__tier { position: relative; display: flex; align-items: center; gap: 12px; padding: 16px; border: 2px solid #e8e3ef; border-radius: 12px; cursor: pointer; }
+  .glw-pdp__tier:has(input:checked) { border-color: #1a1a1a; background: #f6f0fe; }
+  .glw-pdp__tier input { accent-color: #1a1a1a; }
+  .glw-pdp__tier strong { margin-left: auto; text-align: right; font-weight: 600; }
+  .glw-pdp__tier strong[hidden] { display: none; }
+  .glw-pdp__tier s { display: block; font-size: .75rem; font-weight: 400; opacity: .55; }
+  .glw-pdp__tier em { position: absolute; top: -10px; right: 12px; padding: 2px 10px; font-size: .6875rem; font-style: normal; color: #fff; background: #1a1a1a; border-radius: 99px; }
+  .glw-pdp__add { width: 100%; margin-bottom: 16px; }
+  .glw-pdp__row { border-bottom: 1px solid #e8e3ef; }
+  .glw-pdp__row summary { display: flex; justify-content: space-between; padding: 14px 0; cursor: pointer; list-style: none; }
+  .glw-pdp__row summary::after { content: '+'; }
+  .glw-pdp__row[open] summary::after { content: '−'; }
+  .glw-pdp__row div { padding-bottom: 14px; opacity: .75; }
+  .glw-pdp__quote, .glw-pdp__guarantee { margin: 20px 0 0; padding: 16px; border-radius: 12px; border: 1px solid #e8e3ef; }
+  .glw-pdp__guarantee { background: #ebddfb; border: 0; }
+  .glw-pdp__guarantee p { margin: 4px 0 0; }
+  @media (min-width: 990px) {
+    .glw-pdp { grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px 48px 64px; align-items: start; }
+    .glw-pdp__gallery { position: sticky; top: 96px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Glowrida product",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "tiers_heading", "label": "Bundle heading", "default": "Choose your routine" },
+    { "type": "textarea", "id": "quote", "label": "Customer quote", "info": "Use only a real quote you have permission to show. Hidden when empty." },
+    { "type": "text", "id": "quote_name", "label": "Customer name" },
+    { "type": "text", "id": "guarantee_title", "label": "Guarantee title", "info": "Hidden when empty." },
+    { "type": "textarea", "id": "guarantee_text", "label": "Guarantee text" }
+  ],
+  "blocks": [
+    { "type": "benefit", "name": "Benefit", "settings": [
+      { "type": "text", "id": "icon", "label": "Icon", "default": "✦" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Benefit" }
+    ]},
+    { "type": "tier", "name": "Bundle option", "settings": [
+      { "type": "range", "id": "quantity", "label": "Bottles", "min": 1, "max": 6, "step": 1, "default": 1 },
+      { "type": "text", "id": "title", "label": "Title", "default": "1 bottle" },
+      { "type": "text", "id": "badge", "label": "Badge" }
+    ]},
+    { "type": "row", "name": "Dropdown", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Question" },
+      { "type": "richtext", "id": "content", "label": "Answer", "info": "Hidden when empty." }
+    ]}
+  ]
+}
+{% endschema %}

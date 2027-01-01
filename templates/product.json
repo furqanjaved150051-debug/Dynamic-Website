@@ -322,7 +322,8 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "product_recommendations_qggXJq": {
       "type": "product-recommendations",
@@ -465,9 +466,100 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "glw_product": {
+      "type": "glw-product",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "\u2702",
+            "text": "Use after shaving or tweezing"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "\ud83d\udca7",
+            "text": "Just 1\u20132 drops"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "\u270b",
+            "text": "Rub in until fully absorbed"
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "\u2726",
+            "text": "30 ml bottle"
+          }
+        },
+        "t1": {
+          "type": "tier",
+          "settings": {
+            "quantity": 1,
+            "title": "1 bottle",
+            "badge": ""
+          }
+        },
+        "t2": {
+          "type": "tier",
+          "settings": {
+            "quantity": 2,
+            "title": "2 bottles",
+            "badge": ""
+          }
+        },
+        "r1": {
+          "type": "row",
+          "settings": {
+            "title": "How to use",
+            "content": "<p>Shave or tweeze, apply 1\u20132 drops and rub gently until fully absorbed. Keep using it regularly until the hair starts growing back.</p>"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "title": "What can I expect?",
+            "content": "<p>With each session, regrowth can become softer, thinner and sparser.</p>"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "title": "How long does shipping take?",
+            "content": ""
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "title": "Returns",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "t1",
+        "t2",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {}
     }
   },
   "order": [
+    "glw_product",
     "main",
     "product_recommendations_qggXJq"
   ]
