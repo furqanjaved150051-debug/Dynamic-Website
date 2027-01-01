@@ -6,8 +6,423 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
+    "glw_product": {
+      "type": "glw-product",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "✂",
+            "text": "Use after shaving or tweezing"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "💧",
+            "text": "Just 1–2 drops"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "✋",
+            "text": "Rub in until fully absorbed"
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "✦",
+            "text": "30 ml bottle"
+          }
+        },
+        "t1": {
+          "type": "tier",
+          "settings": {
+            "quantity": 1,
+            "title": "1 bottle",
+            "badge": ""
+          }
+        },
+        "t2": {
+          "type": "tier",
+          "settings": {
+            "quantity": 2,
+            "title": "2 bottles",
+            "badge": ""
+          }
+        },
+        "r1": {
+          "type": "row",
+          "settings": {
+            "title": "How to use",
+            "content": "<p>Shave or tweeze, apply 1–2 drops and rub gently until fully absorbed. Keep using it regularly until the hair starts growing back.</p>"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "title": "What can I expect?",
+            "content": "<p>With each session, regrowth can become softer, thinner and sparser.</p>"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "title": "How long does shipping take?",
+            "content": ""
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "title": "Returns",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "t1",
+        "t2",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "tiers_heading": "Choose your routine",
+        "quote": "",
+        "quote_name": "",
+        "guarantee_title": "",
+        "guarantee_text": ""
+      }
+    },
+    "glw_videos": {
+      "type": "glw-videos",
+      "blocks": {
+        "v1": {
+          "type": "clip",
+          "settings": {
+            "title": ""
+          }
+        },
+        "v2": {
+          "type": "clip",
+          "settings": {
+            "title": ""
+          }
+        },
+        "v3": {
+          "type": "clip",
+          "settings": {
+            "title": ""
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "heading": "Glowrida in real routines"
+      }
+    },
+    "glw_timeline": {
+      "type": "glw-timeline",
+      "blocks": {
+        "s1": {
+          "type": "stage",
+          "settings": {
+            "when": "Week 2",
+            "title": "Growth starts to slow",
+            "text": "You may notice your hair taking longer to grow back."
+          }
+        },
+        "s2": {
+          "type": "stage",
+          "settings": {
+            "when": "Week 4",
+            "title": "Hair feels finer",
+            "text": "Regrowth can start to look and feel thinner."
+          }
+        },
+        "s3": {
+          "type": "stage",
+          "settings": {
+            "when": "Week 6",
+            "title": "A visible difference",
+            "text": "With regular use, the change can become much easier to see."
+          }
+        },
+        "s4": {
+          "type": "stage",
+          "settings": {
+            "when": "Week 8",
+            "title": "Barely noticeable",
+            "text": "Regrowth can be hard to spot, even on a closer look."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "What to expect, week by week",
+        "note": "Results vary from person to person and depend on regular use."
+      }
+    },
+    "glw_stories": {
+      "type": "glw-stories",
+      "blocks": {
+        "c1": {
+          "type": "story",
+          "settings": {
+            "name": "",
+            "review": "",
+            "stars": 0
+          }
+        },
+        "c2": {
+          "type": "story",
+          "settings": {
+            "name": "",
+            "review": "",
+            "stars": 0
+          }
+        },
+        "c3": {
+          "type": "story",
+          "settings": {
+            "name": "",
+            "review": "",
+            "stars": 0
+          }
+        },
+        "c4": {
+          "type": "story",
+          "settings": {
+            "name": "",
+            "review": "",
+            "stars": 0
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "Customer stories"
+      }
+    },
+    "glw_why": {
+      "type": "glw-why",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "icon": "✿",
+            "title": "Plant-based ingredient",
+            "text": "Made with Nagarmotha, known botanically as Cyperus rotundus."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "icon": "❋",
+            "title": "Natural plant compounds",
+            "text": "Cyperus rotundus contains flavonoids and antioxidants."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "icon": "◷",
+            "title": "Fits after hair removal",
+            "text": "Apply after shaving or tweezing, as part of your routine."
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "icon": "✦",
+            "title": "Works with consistency",
+            "text": "It is meant for regular use over several weeks."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "heading": "Powered by Nagarmotha",
+        "intro": "Nagarmotha (Cyperus rotundus) is a botanical traditionally used to slow the regrowth of body hair after removal.",
+        "note": "Patch test before first use. If you are pregnant, breastfeeding or have a hormonal condition, ask a doctor before using."
+      }
+    },
+    "glw_steps": {
+      "type": "glw-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Remove",
+            "text": "Shave or tweeze the hair as you normally do."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Apply",
+            "text": "Put 1–2 drops on the area and rub gently until fully absorbed."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Repeat",
+            "text": "Keep using it regularly until the hair starts growing back, with each session."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "Simple use"
+      }
+    },
+    "glw_compare": {
+      "type": "glw-compare",
+      "blocks": {
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Daily removal",
+            "c1": false,
+            "c2": true,
+            "c3": true,
+            "c4": false
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "label": "High cost",
+            "c1": false,
+            "c2": false,
+            "c3": false,
+            "c4": true
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "label": "Can cause ingrown hairs",
+            "c1": false,
+            "c2": true,
+            "c3": true,
+            "c4": false
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "label": "Leaves stubble",
+            "c1": false,
+            "c2": true,
+            "c3": false,
+            "c4": false
+          }
+        },
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "Can cause pigmentation",
+            "c1": false,
+            "c2": true,
+            "c3": true,
+            "c4": true
+          }
+        }
+      },
+      "block_order": [
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r1"
+      ],
+      "settings": {
+        "heading": "What you can skip",
+        "intro": "How a few drops compare with common hair removal methods.",
+        "col_1": "Glowrida",
+        "col_2": "Shaving",
+        "col_3": "Plucking",
+        "col_4": "Laser"
+      }
+    },
+    "glw_faq": {
+      "type": "glw-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take to see results?",
+            "answer": "<p>You may notice slower, finer regrowth after <strong>4–6 weeks</strong> of regular use. Results vary from person to person.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use it on my face and bikini line?",
+            "answer": "<p>Yes, you can use it on the face and bikini line. Avoid broken or irritated skin, and always do a patch test first.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I apply it before or after hair removal?",
+            "answer": "<p>Removing hair first is not necessary. Many routines apply it after shaving or tweezing, but you can also use it without removing hair first.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Does it stop hair growth forever?",
+            "answer": "<p>We do not promise permanent removal. With regular use, hair can grow back slower, finer and less noticeable.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions"
+      }
+    },
     "main": {
       "type": "product-information",
       "blocks": {
@@ -38,6 +453,7 @@
             "media_columns": "two",
             "image_gap": 4,
             "large_first_image": false,
+            "icons_style": "arrow",
             "slideshow_controls_style": "counter",
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "right",
@@ -116,6 +532,7 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
                 "padding-block-start": 0,
@@ -312,6 +729,7 @@
       "block_order": [
         "disclosures_g9mWze"
       ],
+      "disabled": true,
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -322,8 +740,7 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "disabled": true
+      }
     },
     "product_recommendations_qggXJq": {
       "type": "product-recommendations",
@@ -466,370 +883,6 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
-    },
-    "glw_product": {
-      "type": "glw-product",
-      "blocks": {
-        "b1": {
-          "type": "benefit",
-          "settings": {
-            "icon": "\u2702",
-            "text": "Use after shaving or tweezing"
-          }
-        },
-        "b2": {
-          "type": "benefit",
-          "settings": {
-            "icon": "\ud83d\udca7",
-            "text": "Just 1\u20132 drops"
-          }
-        },
-        "b3": {
-          "type": "benefit",
-          "settings": {
-            "icon": "\u270b",
-            "text": "Rub in until fully absorbed"
-          }
-        },
-        "b4": {
-          "type": "benefit",
-          "settings": {
-            "icon": "\u2726",
-            "text": "30 ml bottle"
-          }
-        },
-        "t1": {
-          "type": "tier",
-          "settings": {
-            "quantity": 1,
-            "title": "1 bottle",
-            "badge": ""
-          }
-        },
-        "t2": {
-          "type": "tier",
-          "settings": {
-            "quantity": 2,
-            "title": "2 bottles",
-            "badge": ""
-          }
-        },
-        "r1": {
-          "type": "row",
-          "settings": {
-            "title": "How to use",
-            "content": "<p>Shave or tweeze, apply 1\u20132 drops and rub gently until fully absorbed. Keep using it regularly until the hair starts growing back.</p>"
-          }
-        },
-        "r2": {
-          "type": "row",
-          "settings": {
-            "title": "What can I expect?",
-            "content": "<p>With each session, regrowth can become softer, thinner and sparser.</p>"
-          }
-        },
-        "r3": {
-          "type": "row",
-          "settings": {
-            "title": "How long does shipping take?",
-            "content": ""
-          }
-        },
-        "r4": {
-          "type": "row",
-          "settings": {
-            "title": "Returns",
-            "content": ""
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "t1",
-        "t2",
-        "r1",
-        "r2",
-        "r3",
-        "r4"
-      ],
-      "settings": {}
-    },
-    "glw_videos": {
-      "type": "glw-videos",
-      "blocks": {
-        "v1": {
-          "type": "clip",
-          "settings": {}
-        },
-        "v2": {
-          "type": "clip",
-          "settings": {}
-        },
-        "v3": {
-          "type": "clip",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "v1",
-        "v2",
-        "v3"
-      ],
-      "settings": {}
-    },
-    "glw_timeline": {
-      "type": "glw-timeline",
-      "blocks": {
-        "s1": {
-          "type": "stage",
-          "settings": {
-            "when": "Week 2",
-            "title": "Growth starts to slow",
-            "text": "You may notice your hair taking longer to grow back."
-          }
-        },
-        "s2": {
-          "type": "stage",
-          "settings": {
-            "when": "Week 4",
-            "title": "Hair feels finer",
-            "text": "Regrowth can start to look and feel thinner."
-          }
-        },
-        "s3": {
-          "type": "stage",
-          "settings": {
-            "when": "Week 6",
-            "title": "A visible difference",
-            "text": "With regular use, the change can become much easier to see."
-          }
-        },
-        "s4": {
-          "type": "stage",
-          "settings": {
-            "when": "Week 8",
-            "title": "Barely noticeable",
-            "text": "Regrowth can be hard to spot, even on a closer look."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "settings": {}
-    },
-    "glw_stories": {
-      "type": "glw-stories",
-      "blocks": {
-        "c1": {
-          "type": "story",
-          "settings": {}
-        },
-        "c2": {
-          "type": "story",
-          "settings": {}
-        },
-        "c3": {
-          "type": "story",
-          "settings": {}
-        },
-        "c4": {
-          "type": "story",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4"
-      ],
-      "settings": {}
-    },
-    "glw_why": {
-      "type": "glw-why",
-      "blocks": {
-        "p1": {
-          "type": "point",
-          "settings": {
-            "icon": "\u273f",
-            "title": "Plant-based ingredient",
-            "text": "Made with Nagarmotha, known botanically as Cyperus rotundus."
-          }
-        },
-        "p2": {
-          "type": "point",
-          "settings": {
-            "icon": "\u274b",
-            "title": "Natural plant compounds",
-            "text": "Cyperus rotundus contains flavonoids and antioxidants."
-          }
-        },
-        "p3": {
-          "type": "point",
-          "settings": {
-            "icon": "\u25f7",
-            "title": "Fits after hair removal",
-            "text": "Apply after shaving or tweezing, as part of your routine."
-          }
-        },
-        "p4": {
-          "type": "point",
-          "settings": {
-            "icon": "\u2726",
-            "title": "Works with consistency",
-            "text": "It is meant for regular use over several weeks."
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4"
-      ],
-      "settings": {}
-    },
-    "glw_steps": {
-      "type": "glw-steps",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "title": "Remove",
-            "text": "Shave or tweeze the hair as you normally do."
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "title": "Apply",
-            "text": "Put 1\u20132 drops on the area and rub gently until fully absorbed."
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "title": "Repeat",
-            "text": "Keep using it regularly until the hair starts growing back, with each session."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "settings": {}
-    },
-    "glw_faq": {
-      "type": "glw-faq",
-      "blocks": {
-        "q1": {
-          "type": "question",
-          "settings": {
-            "question": "How long does it take to see results?",
-            "answer": "<p>You may notice slower, finer regrowth after <strong>4\u20136 weeks</strong> of regular use. Results vary from person to person.</p>"
-          }
-        },
-        "q2": {
-          "type": "question",
-          "settings": {
-            "question": "Can I use it on my face and bikini line?",
-            "answer": "<p>Yes, you can use it on the face and bikini line. Avoid broken or irritated skin, and always do a patch test first.</p>"
-          }
-        },
-        "q3": {
-          "type": "question",
-          "settings": {
-            "question": "Do I apply it before or after hair removal?",
-            "answer": "<p>Removing hair first is not necessary. Many routines apply it after shaving or tweezing, but you can also use it without removing hair first.</p>"
-          }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "Does it stop hair growth forever?",
-            "answer": "<p>We do not promise permanent removal. With regular use, hair can grow back slower, finer and less noticeable.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q1",
-        "q2",
-        "q3",
-        "q4"
-      ],
-      "settings": {}
-    },
-    "glw_compare": {
-      "type": "glw-compare",
-      "blocks": {
-        "r1": {
-          "type": "row",
-          "settings": {
-            "label": "Can leave pigmentation",
-            "c1": false,
-            "c2": true,
-            "c3": true,
-            "c4": true
-          }
-        },
-        "r2": {
-          "type": "row",
-          "settings": {
-            "label": "Daily removal",
-            "c1": false,
-            "c2": true,
-            "c3": true,
-            "c4": false
-          }
-        },
-        "r3": {
-          "type": "row",
-          "settings": {
-            "label": "High cost",
-            "c1": false,
-            "c2": false,
-            "c3": false,
-            "c4": true
-          }
-        },
-        "r4": {
-          "type": "row",
-          "settings": {
-            "label": "Can cause ingrown hairs",
-            "c1": false,
-            "c2": true,
-            "c3": true,
-            "c4": false
-          }
-        },
-        "r5": {
-          "type": "row",
-          "settings": {
-            "label": "Leaves stubble",
-            "c1": false,
-            "c2": true,
-            "c3": false,
-            "c4": false
-          }
-        }
-      },
-      "block_order": [
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r1"
-      ],
-      "settings": {}
     }
   },
   "order": [
