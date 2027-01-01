@@ -15,29 +15,29 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "icon": "✂",
-            "text": "Use after shaving or tweezing"
-          }
-        },
-        "b2": {
-          "type": "benefit",
-          "settings": {
-            "icon": "💧",
-            "text": "Just 1–2 drops"
+            "icon": "☪︎",
+            "text": "Use before sleeping"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
             "icon": "✋",
-            "text": "Rub in until fully absorbed"
+            "text": "Rub the area until its fully absorbed"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "💧",
+            "text": "Apply 1–2 drops"
           }
         },
         "b4": {
           "type": "benefit",
           "settings": {
-            "icon": "✦",
-            "text": "30 ml bottle"
+            "icon": "↻",
+            "text": "Repeat process everyday"
           }
         },
         "t1": {
@@ -60,7 +60,7 @@
           "type": "row",
           "settings": {
             "title": "How to use",
-            "content": "<p>Shave or tweeze, apply 1–2 drops and rub gently until fully absorbed. Keep using it regularly until the hair starts growing back.</p>"
+            "content": "<p>Shave or tweeze (optional) , apply 1–2 drops and rub gently until fully absorbed. Keep using it regularly until the hair stops coming back.</p>"
           }
         },
         "r2": {
@@ -87,8 +87,8 @@
       },
       "block_order": [
         "b1",
-        "b2",
         "b3",
+        "b2",
         "b4",
         "t1",
         "t2",
@@ -132,6 +132,7 @@
         "v2",
         "v3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Glowrida in real routines"
       }
@@ -225,6 +226,7 @@
         "c3",
         "c4"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Customer stories"
       }
@@ -271,6 +273,7 @@
         "p3",
         "p4"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Powered by Nagarmotha",
         "intro": "Nagarmotha (Cyperus rotundus) is a botanical traditionally used to slow the regrowth of body hair after removal.",
@@ -283,6 +286,7 @@
         "s1": {
           "type": "step",
           "settings": {
+            "photo": "shopify://shop_images/shaving.jpg",
             "title": "Remove",
             "text": "Shave or tweeze the hair as you normally do."
           }
@@ -290,6 +294,7 @@
         "s2": {
           "type": "step",
           "settings": {
+            "photo": "shopify://shop_images/serum.jpg",
             "title": "Apply",
             "text": "Put 1–2 drops on the area and rub gently until fully absorbed."
           }
@@ -297,6 +302,7 @@
         "s3": {
           "type": "step",
           "settings": {
+            "photo": "shopify://shop_images/Gemini_Generated_Image_1dbb5e81f6c11b5b.jpg",
             "title": "Repeat",
             "text": "Keep using it regularly until the hair starts growing back, with each session."
           }
