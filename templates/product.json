@@ -623,12 +623,41 @@
         "s4"
       ],
       "settings": {}
+    },
+    "glw_stories": {
+      "type": "glw-stories",
+      "blocks": {
+        "c1": {
+          "type": "story",
+          "settings": {}
+        },
+        "c2": {
+          "type": "story",
+          "settings": {}
+        },
+        "c3": {
+          "type": "story",
+          "settings": {}
+        },
+        "c4": {
+          "type": "story",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "glw_product",
     "glw_videos",
     "glw_timeline",
+    "glw_stories",
     "main",
     "product_recommendations_qggXJq"
   ]
