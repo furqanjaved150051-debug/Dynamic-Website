@@ -579,11 +579,56 @@
         "v3"
       ],
       "settings": {}
+    },
+    "glw_timeline": {
+      "type": "glw-timeline",
+      "blocks": {
+        "s1": {
+          "type": "stage",
+          "settings": {
+            "when": "Week 2",
+            "title": "Growth starts to slow",
+            "text": "You may notice your hair taking longer to grow back."
+          }
+        },
+        "s2": {
+          "type": "stage",
+          "settings": {
+            "when": "Week 4",
+            "title": "Hair feels finer",
+            "text": "Regrowth can start to look and feel thinner."
+          }
+        },
+        "s3": {
+          "type": "stage",
+          "settings": {
+            "when": "Week 6",
+            "title": "A visible difference",
+            "text": "With regular use, the change can become much easier to see."
+          }
+        },
+        "s4": {
+          "type": "stage",
+          "settings": {
+            "when": "Week 8",
+            "title": "Barely noticeable",
+            "text": "Regrowth can be hard to spot, even on a closer look."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "glw_product",
     "glw_videos",
+    "glw_timeline",
     "main",
     "product_recommendations_qggXJq"
   ]

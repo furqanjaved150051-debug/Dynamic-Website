@@ -1,0 +1,46 @@
+{% render 'glw-scroll' %}
+<div class="glw-timeline">
+  <h2 class="glw-timeline__title">{{ section.settings.heading }}</h2>
+  <ol class="glw-timeline__list">
+    {%- for block in section.blocks -%}
+      <li data-glw-in {{ block.shopify_attributes }}>
+        <span class="glw-timeline__pill">{{ block.settings.when }}</span>
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+      </li>
+    {%- endfor -%}
+  </ol>
+  {%- if section.settings.note != blank -%}<p class="glw-timeline__note">{{ section.settings.note }}</p>{%- endif -%}
+</div>
+
+{% stylesheet %}
+  .glw-timeline { grid-column: 1 / -1; width: 100%; max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+  .glw-timeline__title { text-align: center; margin: 0 0 32px; }
+  .glw-timeline__list { list-style: none; margin: 0; padding: 0; }
+  .glw-timeline__list li { position: relative; padding: 0 0 32px 32px; transition: opacity .7s ease, translate .7s ease; }
+  .glw-timeline__list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #9b6fd6; }
+  .glw-timeline__list li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 24px; bottom: 0; width: 2px; background: #ebddfb; }
+  .glw-timeline__list li.glw-wait:not(.is-in) { opacity: 0; translate: 0 28px; }
+  .glw-timeline__pill { display: inline-block; padding: 3px 12px; font-size: .75rem; background: #ebddfb; border-radius: 99px; }
+  .glw-timeline__list h3 { margin: 10px 0 6px; font-size: 1.25rem; }
+  .glw-timeline__list p { margin: 0; opacity: .7; }
+  .glw-timeline__note { text-align: center; font-size: .8125rem; opacity: .6; margin: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Glowrida timeline",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What to expect, week by week" },
+    { "type": "text", "id": "note", "label": "Small note", "default": "Results vary from person to person and depend on regular use." }
+  ],
+  "blocks": [
+    { "type": "stage", "name": "Stage", "settings": [
+      { "type": "text", "id": "when", "label": "When", "default": "Week 2" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Description" }
+    ]}
+  ],
+  "presets": [{ "name": "Glowrida timeline", "blocks": [{ "type": "stage" }] }]
+}
+{% endschema %}
