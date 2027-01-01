@@ -317,11 +317,52 @@
         "step4"
       ],
       "settings": {}
+    },
+    "glw_statement": {
+      "type": "glw-statement",
+      "blocks": {
+        "tag1": {
+          "type": "tag",
+          "settings": {
+            "icon": "\u2726",
+            "label": "Smoother"
+          }
+        },
+        "tag2": {
+          "type": "tag",
+          "settings": {
+            "icon": "\u273f",
+            "label": "Softer"
+          }
+        },
+        "tag3": {
+          "type": "tag",
+          "settings": {
+            "icon": "\u2605",
+            "label": "Confident"
+          }
+        },
+        "tag4": {
+          "type": "tag",
+          "settings": {
+            "icon": "\u25cf",
+            "label": "Easy routine"
+          }
+        }
+      },
+      "block_order": [
+        "tag1",
+        "tag2",
+        "tag3",
+        "tag4"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "glw_hero",
     "glw_howto",
+    "glw_statement",
     "product_list_fa6P9H"
   ]
 }

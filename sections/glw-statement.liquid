@@ -1,0 +1,89 @@
+<glw-reveal class="glw-statement">
+  <div class="glw-statement__inner">
+    <p class="glw-statement__text">{{ section.settings.text }}</p>
+    <ul class="glw-statement__tags" role="list">
+      {%- for block in section.blocks -%}
+        <li class="glw-statement__tag" {{ block.shopify_attributes }}><span aria-hidden="true">{{ block.settings.icon }}</span> {{ block.settings.label }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</glw-reveal>
+
+<script>
+  if (!customElements.get('glw-reveal')) {
+    customElements.define('glw-reveal', class extends HTMLElement {
+      connectedCallback() {
+        const text = this.querySelector('.glw-statement__text');
+        if (!text || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const words = text.textContent.trim().split(/\s+/);
+        text.textContent = '';
+        this.words = words.map((word) => {
+          const span = document.createElement('span');
+          span.textContent = word;
+          text.append(span, ' ');
+          return span;
+        });
+        this.classList.add('is-ready');
+        this.update = () => {
+          const box = text.getBoundingClientRect();
+          const start = innerHeight * 0.85;
+          const end = innerHeight * 0.45;
+          const progress = Math.min(1, Math.max(0, (start - box.top) / (start - end + box.height * 0.5)));
+          const count = Math.round(progress * this.words.length);
+          this.words.forEach((span, i) => span.classList.toggle('is-on', i < count));
+        };
+        addEventListener('scroll', this.update, { passive: true });
+        addEventListener('resize', this.update);
+        this.update();
+      }
+      disconnectedCallback() {
+        removeEventListener('scroll', this.update);
+        removeEventListener('resize', this.update);
+      }
+    });
+  }
+</script>
+
+{% stylesheet %}
+  .glw-statement { display: block; grid-column: 1 / -1; padding: 96px 20px; }
+  .glw-statement__inner { position: relative; max-width: 900px; margin: 0 auto; padding: 72px 0; text-align: center; }
+  .glw-statement__text { margin: 0; font-size: clamp(1.75rem, 4vw, 3.25rem); line-height: 1.18; letter-spacing: -.025em; font-weight: 500; }
+  .glw-statement.is-ready .glw-statement__text span { opacity: .14; transition: opacity .35s; }
+  .glw-statement.is-ready .glw-statement__text span.is-on { opacity: 1; }
+  .glw-statement__tags { list-style: none; margin: 0; padding: 0; }
+  .glw-statement__tag { position: absolute; padding: 6px 12px; font-size: .8125rem; white-space: nowrap; background: #fff; border-radius: 8px;
+    box-shadow: 0 6px 20px rgb(0 0 0 / .08); }
+  .glw-statement__tag span { color: #9b6fd6; }
+  .glw-statement__tag:nth-child(1) { top: 0; left: 14%; rotate: -4deg; }
+  .glw-statement__tag:nth-child(2) { top: -4px; right: 14%; rotate: 5deg; }
+  .glw-statement__tag:nth-child(3) { bottom: 0; left: 18%; rotate: 3deg; }
+  .glw-statement__tag:nth-child(4) { bottom: -4px; right: 18%; rotate: -3deg; }
+  .glw-statement__tag:nth-child(5) { bottom: -44px; left: 50%; translate: -50% 0; }
+  @media (max-width: 749px) {
+    .glw-statement { padding: 72px 20px; }
+    .glw-statement__tag:nth-child(1), .glw-statement__tag:nth-child(3) { left: 0; }
+    .glw-statement__tag:nth-child(2), .glw-statement__tag:nth-child(4) { right: 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .glw-statement__tag { animation: glw-float 4s ease-in-out infinite alternate; }
+    .glw-statement__tag:nth-child(even) { animation-delay: -2s; }
+  }
+  @keyframes glw-float { to { transform: translateY(-8px); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Glowrida statement",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Sentence", "default": "Shave or tweeze as usual, then let Glowrida do its part. With regular use, hair can grow back softer, thinner and less." }
+  ],
+  "blocks": [
+    { "type": "tag", "name": "Floating tag", "settings": [
+      { "type": "text", "id": "icon", "label": "Icon or emoji", "default": "✦" },
+      { "type": "text", "id": "label", "label": "Text", "default": "Smoother" }
+    ]}
+  ],
+  "presets": [{ "name": "Glowrida statement", "blocks": [{ "type": "tag" }] }]
+}
+{% endschema %}
