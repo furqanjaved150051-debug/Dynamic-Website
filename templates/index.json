@@ -45,14 +45,14 @@
           "type": "stat",
           "settings": {
             "value": "01",
-            "caption": "Remove hair"
+            "caption": "Apply 1-2 Drops"
           }
         },
         "s2": {
           "type": "stat",
           "settings": {
             "value": "02",
-            "caption": "Apply serum"
+            "caption": "Gently Rub the Area"
           }
         },
         "s3": {
@@ -73,8 +73,8 @@
       ],
       "settings": {
         "video": "shopify://files/videos/Frame 1 to 2 Woman_shifting_eyes_toward_camera_2.mp4",
-        "heading": "Smooth skin\nthat stays\nsmooth longer",
-        "text": "A hair inhibitor serum to use after hair removal.",
+        "heading": "For Ultra-Thicc Facial Hair",
+        "text": "Use Ultra Strong Facial Hair Inhibitor!",
         "button_label": "",
         "button_link": ""
       }
@@ -162,7 +162,7 @@
         "tag4"
       ],
       "settings": {
-        "text": "Shave or tweeze as usual, then let Glowrida do its part. With regular use, hair can grow back softer, thinner and less."
+        "text": "Two months later when your friends and family see the visible difference they will ask you what changed and only you will know."
       }
     },
     "product_list_fa6P9H": {
