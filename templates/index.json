@@ -72,11 +72,98 @@
         "s3"
       ],
       "settings": {
+        "video": "shopify://files/videos/Frame 1 to 2 Woman_shifting_eyes_toward_camera_1.mp4",
         "image": "shopify://shop_images/Glowrida_Homepage.png",
         "heading": "Smooth skin\nthat stays\nsmooth longer",
         "text": "A hair inhibitor serum to use after hair removal.",
         "button_label": "Shop the serum",
         "button_link": ""
+      }
+    },
+    "glw_howto": {
+      "type": "glw-howto",
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "title": "Shave or tweeze",
+            "text": "Remove the hair as you normally do."
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "title": "Apply 1–2 drops",
+            "text": "Rub the area gently until the serum is fully absorbed."
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "title": "Keep using it regularly",
+            "text": "Continue until the hair starts growing back, and repeat with each session."
+          }
+        },
+        "step4": {
+          "type": "step",
+          "settings": {
+            "title": "See the difference",
+            "text": "With each session, regrowth can become softer, thinner and sparser."
+          }
+        }
+      },
+      "block_order": [
+        "step1",
+        "step2",
+        "step3",
+        "step4"
+      ],
+      "settings": {
+        "heading": "How to use",
+        "button_label": "Shop the serum",
+        "button_link": ""
+      }
+    },
+    "glw_statement": {
+      "type": "glw-statement",
+      "blocks": {
+        "tag1": {
+          "type": "tag",
+          "settings": {
+            "icon": "✦",
+            "label": "Smoother"
+          }
+        },
+        "tag2": {
+          "type": "tag",
+          "settings": {
+            "icon": "✿",
+            "label": "Softer"
+          }
+        },
+        "tag3": {
+          "type": "tag",
+          "settings": {
+            "icon": "★",
+            "label": "Confident"
+          }
+        },
+        "tag4": {
+          "type": "tag",
+          "settings": {
+            "icon": "●",
+            "label": "Easy routine"
+          }
+        }
+      },
+      "block_order": [
+        "tag1",
+        "tag2",
+        "tag3",
+        "tag4"
+      ],
+      "settings": {
+        "text": "Shave or tweeze as usual, then let Glowrida do its part. With regular use, hair can grow back softer, thinner and less."
       }
     },
     "product_list_fa6P9H": {
@@ -277,86 +364,6 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
-    },
-    "glw_howto": {
-      "type": "glw-howto",
-      "blocks": {
-        "step1": {
-          "type": "step",
-          "settings": {
-            "title": "Shave or tweeze",
-            "text": "Remove the hair as you normally do."
-          }
-        },
-        "step2": {
-          "type": "step",
-          "settings": {
-            "title": "Apply 1\u20132 drops",
-            "text": "Rub the area gently until the serum is fully absorbed."
-          }
-        },
-        "step3": {
-          "type": "step",
-          "settings": {
-            "title": "Keep using it regularly",
-            "text": "Continue until the hair starts growing back, and repeat with each session."
-          }
-        },
-        "step4": {
-          "type": "step",
-          "settings": {
-            "title": "See the difference",
-            "text": "With each session, regrowth can become softer, thinner and sparser."
-          }
-        }
-      },
-      "block_order": [
-        "step1",
-        "step2",
-        "step3",
-        "step4"
-      ],
-      "settings": {}
-    },
-    "glw_statement": {
-      "type": "glw-statement",
-      "blocks": {
-        "tag1": {
-          "type": "tag",
-          "settings": {
-            "icon": "\u2726",
-            "label": "Smoother"
-          }
-        },
-        "tag2": {
-          "type": "tag",
-          "settings": {
-            "icon": "\u273f",
-            "label": "Softer"
-          }
-        },
-        "tag3": {
-          "type": "tag",
-          "settings": {
-            "icon": "\u2605",
-            "label": "Confident"
-          }
-        },
-        "tag4": {
-          "type": "tag",
-          "settings": {
-            "icon": "\u25cf",
-            "label": "Easy routine"
-          }
-        }
-      },
-      "block_order": [
-        "tag1",
-        "tag2",
-        "tag3",
-        "tag4"
-      ],
-      "settings": {}
     }
   },
   "order": [
