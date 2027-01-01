@@ -767,6 +767,64 @@
         "q4"
       ],
       "settings": {}
+    },
+    "glw_compare": {
+      "type": "glw-compare",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "What it does",
+            "value_1": "Can slow regrowth with regular use",
+            "value_2": "Removes hair until it grows back",
+            "value_3": "Long-term hair reduction"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Where",
+            "value_1": "At home",
+            "value_2": "Salon or home",
+            "value_3": "Usually a clinic"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "label": "How it feels",
+            "value_1": "Drops you rub in, no pulling",
+            "value_2": "Pulls hair from the root",
+            "value_3": "Can sting or feel hot"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "label": "What you need",
+            "value_1": "One bottle",
+            "value_2": "Wax and strips",
+            "value_3": "Professional device"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "label": "Routine",
+            "value_1": "Regular use",
+            "value_2": "Repeat every few weeks",
+            "value_3": "A course of sessions"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -776,6 +834,7 @@
     "glw_stories",
     "glw_why",
     "glw_steps",
+    "glw_compare",
     "glw_faq",
     "main",
     "product_recommendations_qggXJq"
