@@ -632,6 +632,48 @@
         "padding-block-start": 40,
         "padding-block-end": 40
       }
+    },
+    "1798885344655e5a28": {
+      "type": "_blocks",
+      "blocks": {
+        "essential_countdown_app_block_qyB9PM": {
+          "type": "shopify://apps/essential-countdown/blocks/app-block/722378e8-5a70-4eae-aa89-9e44e8e9f6de",
+          "settings": {
+            "id": "cmye9dk6w000w3az8efb5oa9c"
+          }
+        }
+      },
+      "block_order": [
+        "essential_countdown_app_block_qyB9PM"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
@@ -639,6 +681,7 @@
     "glw_howto",
     "glw_statement",
     "product_list_fa6P9H",
-    "featured_product_information_CzheVw"
+    "featured_product_information_CzheVw",
+    "1798885344655e5a28"
   ]
 }
