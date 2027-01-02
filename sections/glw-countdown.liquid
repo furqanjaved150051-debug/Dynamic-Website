@@ -25,11 +25,17 @@
             this.querySelector(`[data-${key}]`).textContent = String(value).padStart(2, '0');
           });
         };
+        this.size = new ResizeObserver(() => {
+          document.body.style.setProperty('--glw-countdown-height', `${this.offsetHeight}px`);
+        });
+        this.size.observe(this);
         tick();
         this.timer = setInterval(tick, 1000);
       }
       disconnectedCallback() {
         clearInterval(this.timer);
+        this.size.disconnect();
+        document.body.style.removeProperty('--glw-countdown-height');
       }
     });
   }
@@ -40,13 +46,17 @@
   .glw-countdown[hidden] { display: none; }
   .glw-countdown__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; padding: 8px 12px; font-size: .8125rem; font-weight: 500; color: inherit; text-decoration: none; }
   .glw-countdown__clock { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
-  .glw-countdown__clock > span { padding: 2px 8px; background: #fff; border-radius: 6px; white-space: nowrap; }
+  .glw-countdown__clock > span { padding: 2px 8px; background: #faf8dc; border-radius: 6px; white-space: nowrap; }
+  .glw-countdown-section:has(glw-countdown:not([hidden])) { position: sticky; top: 0; z-index: 20; }
+  /* keep the sticky header just below the timer */
+  body .header-section:has(> #header-component[sticky]) { top: calc(var(--glw-countdown-height, 0px) - 1px); }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Glowrida countdown",
   "enabled_on": { "groups": ["header"] },
+  "class": "glw-countdown-section",
   "settings": [
     { "type": "text", "id": "text", "label": "Message", "default": "Buy 2, save 25%. Offer ends in" },
     { "type": "text", "id": "end", "label": "Offer end (Pakistan time)", "info": "Format: 2027-01-10 23:59. The timer hides when this passes or is empty." },

@@ -152,7 +152,7 @@
   .glw-pdp__guarantee p { margin: 4px 0 0; }
   @media (min-width: 990px) {
     .glw-pdp { grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px 48px 64px; align-items: start; }
-    .glw-pdp__gallery { position: sticky; top: 96px; }
+    .glw-pdp__gallery { position: sticky; top: calc(96px + var(--glw-countdown-height, 0px)); }
   }
 {% endstylesheet %}
 
