@@ -47,7 +47,7 @@
   .glw-countdown__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; padding: 8px 12px; font-size: .8125rem; font-weight: 500; color: inherit; text-decoration: none; }
   .glw-countdown__clock { display: flex; gap: 6px; font-variant-numeric: tabular-nums; }
   .glw-countdown__clock > span { padding: 2px 8px; background: #faf8dc; border-radius: 6px; white-space: nowrap; }
-  .glw-countdown-section:has(glw-countdown:not([hidden])) { position: sticky; top: 0; z-index: 20; }
+  .glw-countdown-section:has(glw-countdown:not([hidden])) { position: sticky; top: 0; z-index: var(--layer-menu-drawer); }
   /* keep the sticky header just below the timer */
   body .header-section:has(> #header-component[sticky]) { top: calc(var(--glw-countdown-height, 0px) - 1px); }
 {% endstylesheet %}
