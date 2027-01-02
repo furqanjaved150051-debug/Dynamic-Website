@@ -100,9 +100,14 @@
         "enable_transparent_header_product": false,
         "enable_transparent_header_collection": false
       }
+    },
+    "glw_countdown": {
+      "type": "glw-countdown",
+      "settings": {}
     }
   },
   "order": [
+    "glw_countdown",
     "header_announcements_9jGBFp",
     "header_section"
   ]
