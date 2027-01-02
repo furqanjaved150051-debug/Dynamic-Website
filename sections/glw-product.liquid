@@ -51,9 +51,22 @@
               <input type="radio" name="quantity" value="{{ qty }}" {% if first %}checked{% endif %}>
               <span>{{ block.settings.title }}</span>
               {%- for variant in product.variants -%}
+                {%- liquid
+                  assign total = variant.price | times: qty
+                  assign off = total | times: block.settings.discount | divided_by: 100
+                  assign final = total | minus: off
+                  assign regular = total
+                  if variant.compare_at_price > variant.price
+                    assign regular = variant.compare_at_price | times: qty
+                  endif
+                  assign saved = regular | minus: final
+                -%}
                 <strong data-price="{{ variant.id }}" {% if variant != selected %}hidden{% endif %}>
-                  {{- variant.price | times: qty | money -}}
-                  {%- if variant.compare_at_price > variant.price %} <s>{{ variant.compare_at_price | times: qty | money }}</s>{% endif -%}
+                  {{- final | money -}}
+                  {%- if saved > 0 -%}
+                    <s>{{ regular | money }}</s>
+                    <span class="glw-pdp__save">You save {{ saved | money }}</span>
+                  {%- endif -%}
                 </strong>
               {%- endfor -%}
               {%- if block.settings.badge != blank -%}<em>{{ block.settings.badge }}</em>{%- endif -%}
@@ -125,6 +138,7 @@
   .glw-pdp__tier input { accent-color: #1a1a1a; }
   .glw-pdp__tier strong { margin-left: auto; text-align: right; font-weight: 600; }
   .glw-pdp__tier strong[hidden] { display: none; }
+  .glw-pdp__save { display: block; font-size: .75rem; color: #6b3fa8; }
   .glw-pdp__tier s { display: block; font-size: .75rem; font-weight: 400; opacity: .55; }
   .glw-pdp__tier em { position: absolute; top: -10px; right: 12px; padding: 2px 10px; font-size: .6875rem; font-style: normal; color: #fff; background: #1a1a1a; border-radius: 99px; }
   .glw-pdp__add { width: 100%; margin-bottom: 16px; }
@@ -161,7 +175,8 @@
     { "type": "tier", "name": "Bundle option", "settings": [
       { "type": "range", "id": "quantity", "label": "Bottles", "min": 1, "max": 6, "step": 1, "default": 1 },
       { "type": "text", "id": "title", "label": "Title", "default": "1 bottle" },
-      { "type": "text", "id": "badge", "label": "Badge" }
+      { "type": "text", "id": "badge", "label": "Badge" },
+      { "type": "range", "id": "discount", "label": "Discount shown", "info": "Must match an automatic discount in Shopify, or checkout will charge full price.", "min": 0, "max": 50, "step": 5, "unit": "%", "default": 0 }
     ]},
     { "type": "row", "name": "Dropdown", "settings": [
       { "type": "text", "id": "title", "label": "Title", "default": "Question" },

@@ -15,28 +15,28 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "icon": "☪︎",
+            "icon": "\u262a\ufe0e",
             "text": "Use before sleeping"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "icon": "✋",
+            "icon": "\u270b",
             "text": "Rub the area until its fully absorbed"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
-            "icon": "💧",
-            "text": "Apply 1–2 drops"
+            "icon": "\ud83d\udca7",
+            "text": "Apply 1\u20132 drops"
           }
         },
         "b4": {
           "type": "benefit",
           "settings": {
-            "icon": "↻",
+            "icon": "\u21bb",
             "text": "Repeat process everyday"
           }
         },
@@ -53,14 +53,15 @@
           "settings": {
             "quantity": 2,
             "title": "2 bottles",
-            "badge": ""
+            "badge": "Save 25%",
+            "discount": 25
           }
         },
         "r1": {
           "type": "row",
           "settings": {
             "title": "How to use",
-            "content": "<p>Shave or tweeze (optional) , apply 1–2 drops and rub gently until fully absorbed. Keep using it regularly until the hair stops coming back.</p>"
+            "content": "<p>Shave or tweeze (optional) , apply 1\u20132 drops and rub gently until fully absorbed. Keep using it regularly until the hair stops coming back.</p>"
           }
         },
         "r2": {
@@ -237,7 +238,7 @@
         "p1": {
           "type": "point",
           "settings": {
-            "icon": "✿",
+            "icon": "\u273f",
             "title": "Plant-based ingredient",
             "text": "Made with Nagarmotha, known botanically as Cyperus rotundus."
           }
@@ -245,7 +246,7 @@
         "p2": {
           "type": "point",
           "settings": {
-            "icon": "❋",
+            "icon": "\u274b",
             "title": "Natural plant compounds",
             "text": "Cyperus rotundus contains flavonoids and antioxidants."
           }
@@ -253,7 +254,7 @@
         "p3": {
           "type": "point",
           "settings": {
-            "icon": "◷",
+            "icon": "\u25f7",
             "title": "Fits after hair removal",
             "text": "Apply after shaving or tweezing, as part of your routine."
           }
@@ -261,7 +262,7 @@
         "p4": {
           "type": "point",
           "settings": {
-            "icon": "✦",
+            "icon": "\u2726",
             "title": "Works with consistency",
             "text": "It is meant for regular use over several weeks."
           }
@@ -296,7 +297,7 @@
           "settings": {
             "photo": "shopify://shop_images/serum.jpg",
             "title": "Apply",
-            "text": "Put 1–2 drops on the area and rub gently until fully absorbed."
+            "text": "Put 1\u20132 drops on the area and rub gently until fully absorbed."
           }
         },
         "s3": {
@@ -394,7 +395,7 @@
           "type": "question",
           "settings": {
             "question": "How long does it take to see results?",
-            "answer": "<p>You may notice slower, finer regrowth after <strong>4–6 weeks</strong> of regular use. Results vary from person to person.</p>"
+            "answer": "<p>You may notice slower, finer regrowth after <strong>4\u20136 weeks</strong> of regular use. Results vary from person to person.</p>"
           }
         },
         "q2": {
